@@ -1,7 +1,9 @@
-require('dotenv').config()
+require('dotenv').config();
+
 const express = require('express');
 const app = express();
-const port = 8080;
+
+const port = process.env.PORT || 8080;
 
 // Define a route for GET requests to the root URL
 app.get('/', (req, res) => {
@@ -9,6 +11,6 @@ app.get('/', (req, res) => {
 });
 
 // Start the server
-app.listen(process.env.PORT, () => {
-  console.log(`Example app listening at http://localhost:${port}`);
+app.listen(port, () => {
+  console.log(`Server running on port ${port}`);
 });
